@@ -13,5 +13,16 @@ class Sensore {
         int id;
     public:
         Sensore(int i) {id = i;}
+        ~Sensore() {cout << "messaggio di conferma." << endl;}
         void Leggi(){cout<<id<<endl;}
 };
+
+int main() {
+    Sensore s1(10);
+    s1.Leggi();
+    Sensore* s2 = &s1;
+    s2 -> Leggi();
+    Sensore* s3 = new Sensore(30);
+    s3 -> Leggi();
+    delete s3;
+}
