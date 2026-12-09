@@ -12,27 +12,8 @@ class Prodotto {
     public:
     double prezzoNetto;
     double prezzoLordo;
-    //double ptrPrezzo;
-    //Prodotto(double p) {ptrPrezzo = p;};
 };
 
-/*int main() {
-    Prodotto p(10.00);
-    double Prodotto::*ptrPrezzo = &Prodotto::ptrPrezzo;
-    double prezzolocal = p.*ptrPrezzo;
-
-    p.*ptrPrezzo = 55;
-    p.prezzoNetto = prezzolocal;
-    cout<<"netto: "<<p.prezzoNetto<<endl;
-
-    double Prodotto::*prLordo = &Prodotto::prezzoLordo;
-    double pippo = p.*prLordo;
-
-    p.prezzoLordo = pippo;
-    p.*prLordo = 20;
-    cout<<"lordo: "<<p.prezzoLordo<<endl;
-    cout<<"netto: "<<p.prezzoNetto<<endl;
-}*/
 
 int main() {
     Prodotto p;
