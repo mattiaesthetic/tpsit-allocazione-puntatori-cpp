@@ -12,14 +12,46 @@ class Prodotto {
     public:
     double prezzoNetto;
     double prezzoLordo;
-    double ptrPrezzo;
+    //double ptrPrezzo;
+    //Prodotto(double p) {ptrPrezzo = p;};
 };
+
+/*int main() {
+    Prodotto p(10.00);
+    double Prodotto::*ptrPrezzo = &Prodotto::ptrPrezzo;
+    double prezzolocal = p.*ptrPrezzo;
+
+    p.*ptrPrezzo = 55;
+    p.prezzoNetto = prezzolocal;
+    cout<<"netto: "<<p.prezzoNetto<<endl;
+
+    double Prodotto::*prLordo = &Prodotto::prezzoLordo;
+    double pippo = p.*prLordo;
+
+    p.prezzoLordo = pippo;
+    p.*prLordo = 20;
+    cout<<"lordo: "<<p.prezzoLordo<<endl;
+    cout<<"netto: "<<p.prezzoNetto<<endl;
+}*/
 
 int main() {
     Prodotto p;
-    double Prodotto::*ptrPrezzo;
-    ptrPrezzo = &Prodotto::prezzoNetto;
+    double Prodotto::*ptrPrezzo = &Prodotto::prezzoNetto;
+    p.*ptrPrezzo = 10;
+    cout<<"netto: "<<p.prezzoNetto<<endl;
+
     ptrPrezzo = &Prodotto::prezzoLordo;
-    Prodotto* p2 = new Prodotto();
-    Prodotto* p3 = new Prodotto();
+    p.*ptrPrezzo = 20;
+    cout<<"lordo: "<<p.prezzoLordo<<endl;
+    cout<<"netto: "<<p.prezzoNetto<<endl;
+
+    Prodotto* pdin = new Prodotto();
+    double Prodotto::*ptrPrezzo2 = &Prodotto::prezzoLordo;
+    pdin ->*ptrPrezzo2 = 30;
+    cout<<"lordo: "<<pdin ->prezzoLordo<<endl;
+    ptrPrezzo2 = &Prodotto::prezzoNetto;
+    pdin ->*ptrPrezzo2 = 40;
+    cout<<"netto: "<<pdin ->prezzoNetto<<endl;
+    cout<<"lordo: "<<pdin ->prezzoLordo<<endl;
+    delete pdin;
 }
